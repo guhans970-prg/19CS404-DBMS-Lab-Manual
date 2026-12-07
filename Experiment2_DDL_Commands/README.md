@@ -104,122 +104,101 @@ CREATE TABLE Table_Name (
 ```
 
 **Question 1**
---
--- Paste Question 1 here
+Insert a customer with CustomerID 301, Name Michael Jordan, Address 123 Maple St, City Chicago, and ZipCode 60616 into the Customers table.
 
-```sql
--- Paste your SQL code below for Question 1
+For example:
+
+Test Result SELECT * FROM Customers WHERE CustomerID = 301; CustomerID Name Address City ZipCode
+
+301 Michael Jordan 123 Maple St Chicago 60616
+```
+INSERT INTO Customers (CustomerID, Name, Address, City, Zipcode)
+VALUES (301, 'Michael Jordan', '123 Maple St', 'Chicago', 60616)
 ```
 
 **Output:**
+<img width="1003" height="266" alt="644914192-81607bd7-220a-49ed-9321-a3483a6ec327" src="https://github.com/user-attachments/assets/4e24e2b0-e660-4c05-927b-a74a0ac24199" />
 
-![Output1](output.png)
 
 **Question 2**
----
--- Paste Question 2 here
+Write a SQL query to Add a new column State as text in the Student_details table.
 
-```sql
--- Paste your SQL code below for Question 2
+Sample table: Student_details
+
+cid name type notnull dflt_value pk
+
+0 RollNo int 0 1 1 Name VARCH 1 0 2 Gender TEXT 1 0 3 Subject VARCH 0 0 4 MARKS INT ( 0 0 For example:
+
+Test Result pragma table_info('Student_details'); cid name type notnull dflt_value pk
+
+0 RollNo int 0 1 1 Name VARCHAR(10 1 0 2 Gender TEXT 1 0 3 Subject VARCHAR(30 0 0 4 MARKS INT (3) 0 0 5 State TEXT 0 0
 ```
-
+-- ALTER TABLE Student_details
+ADD COLUMN State TEXT;
+```
 **Output:**
 
-![Output2](output.png)
+<img width="1003" height="342" alt="644914696-6bb1b332-3654-4fa3-ae65-b3c6e2951664" src="https://github.com/user-attachments/assets/1fca281a-8d10-4a68-b66a-075313152107" />
+
 
 **Question 3**
----
--- Paste Question 3 here
+ Create a table named Shipments with the following constraints: ShipmentID as INTEGER should be the primary key. ShipmentDate as DATE. SupplierID as INTEGER should be a foreign key referencing Suppliers(SupplierID). OrderID as INTEGER should be a foreign key referencing Orders(OrderID). For example:
 
-```sql
--- Paste your SQL code below for Question 3
+Test Result INSERT INTO Shipments (ShipmentID, ShipmentDate, SupplierID, OrderID) VALUES (2, '2024-08-03', 99, 1); Error: FOREIGN KEY constraint failed
+```
+-- CREATE TABLE Shipments (
+    ShipmentID INTEGER PRIMARY KEY,
+    ShipmentDate DATE,
+    SupplierID INTEGER REFERENCES Suppliers(SupplierID),
+    OrderID INTEGER REFERENCES Orders(OrderID)
+);
 ```
 
-**Output:**
 
-![Output3](output.png)
+**Output:**
+<img width="1002" height="255" alt="644915118-7fcb3a8c-110f-40ed-8166-68059f31e640" src="https://github.com/user-attachments/assets/c32b0468-d174-4ae1-9179-6c861982719e" />
 
 **Question 4**
----
--- Paste Question 4 here
+ Create a new table named orders with the following specifications: ord_id as TEXT with a length of 4. item_id as TEXT. ord_date as DATE. ord_qty as INTEGER. cost as INTEGER. The primary key is a composite key consisting of item_id and ord_date. ord_id and item_id should not accept NULL For example:
 
-```sql
--- Paste your SQL code below for Question 4
+Test Result INSERT INTO orders (ord_id, item_id, ord_date, ord_qty, cost) VALUES ('O001', 'I001', '2023-08-01', 10, 100); SELECT * FROM orders; ord_id item_id ord_date ord_qty cost
 ```
-
+-- CREATE TABLE orders (
+    ord_id TEXT NOT NULL CHECK (LENGTH(ord_id) = 4),
+    item_id TEXT NOT NULL,
+    ord_date DATE,
+    ord_qty INTEGERS,
+    cost INTEGER,
+    PRIMARY KEY (item_id, ord_date)
+);
+```
 **Output:**
-
-![Output4](output.png)
+<img width="981" height="332" alt="644915611-528e7f12-1273-4c9a-a924-a707aaaf6f76" src="https://github.com/user-attachments/assets/c30ed754-316e-4deb-a421-74e5919a3ae0" />
 
 **Question 5**
----
--- Paste Question 5 here
+in the Student_details table, insert a student record where some fields are NULL, another record where all fields are filled without any NULL values, and a third record where some fields are filled, and others are left as NULL.
 
-```sql
--- Paste your SQL code below for Question 5
+RollNo Name Gender Subject MARKS
+
+205 Olivia Green F 207 Liam Smith M Mathematics 85 208 Sophia Johnson F Science For example:
+
+Test Result select * from Student_details; RollNo Name Gender Subject MARKS
+
+205 Olivia Green F 207 Liam Smith M Mathematic 85 208 Sophia Johns F Science
 ```
-
+-- INSERT INTO Student_details (RollNo, Name, Gender, Subject, MARKS)
+VALUES (205, 'Olivia Green', 'F', NULL, NULL);
+INSERT INTO Student_details (RollNO, Name, Gender, Subject, MARKS)
+VALUES (207, 'Liam Smith', 'M', 'Mathematic', 85);
+INSERT INTO Student_details (RollNo, Name, Gender, Subject, MARKS)
+VALUES (208, 'Sophia Johnson', 'F', 'Science', NULL);
+```
 **Output:**
 
-![Output5](output.png)
+<img width="1000" height="290" alt="644915997-fdfd32e1-e68c-43de-8707-cf038fc6693f" src="https://github.com/user-attachments/assets/0352cf81-58f6-4c6a-b219-9091f337654e" />
 
-**Question 6**
----
--- Paste Question 6 here
 
-```sql
--- Paste your SQL code below for Question 6
-```
 
-**Output:**
-
-![Output6](output.png)
-
-**Question 7**
----
--- Paste Question 7 here
-
-```sql
--- Paste your SQL code below for Question 7
-```
-
-**Output:**
-
-![Output7](output.png)
-
-**Question 8**
----
--- Paste Question 8 here
-
-```sql
--- Paste your SQL code below for Question 8
-```
-
-**Output:**
-
-![Output8](output.png)
-
-**Question 9**
----
--- Paste Question 9 here
-
-```sql
--- Paste your SQL code below for Question 9
-```
-
-**Output:**
-
-![Output9](output.png)
-
-**Question 10**
----
--- Paste Question 10 here
-
-```sql
--- Paste your SQL code below for Question 10
-```
-
-**Output:**
 
 ![Output10](output.png)
 
