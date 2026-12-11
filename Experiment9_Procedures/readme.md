@@ -59,9 +59,25 @@ Key Differences:
 - Inside the procedure, compute the square of the input number.
 - Use `DBMS_OUTPUT.PUT_LINE` to display the result.
 - Call the procedure with a number as input.
+###program:
+```
+CREATE OR REPLACE PROCEDURE find_square (p_num IN NUMBER) IS
+   v_square NUMBER;
+BEGIN
+   v_square := p_num * p_num;
+   DBMS_OUTPUT.PUT_LINE('Square of ' || p_num || ' is ' || v_square);
+END;
+/
 
+BEGIN
+   find_square(6);
+END;
+/
+```
 **Expected Output:**  
 Square of 6 is 36
+output:
+<img width="786" height="232" alt="640094937-0887fd9b-073c-4aa1-957b-96630eba47ed" src="https://github.com/user-attachments/assets/be107f45-89a9-4050-bd14-b687824270a5" />
 
 ---
 
@@ -73,9 +89,30 @@ Square of 6 is 36
 - Use a loop to calculate the factorial.
 - Return the result using the `RETURN` statement.
 - Call the function using a `SELECT` statement or in an anonymous block.
+program:
+```
+CREATE OR REPLACE FUNCTION get_factorial (p_num IN NUMBER) 
+RETURN NUMBER IS
+   v_factorial NUMBER := 1;
+BEGIN
+   FOR i IN 1..p_num LOOP
+      v_factorial := v_factorial * i;
+   END LOOP;
+   RETURN v_factorial;
+END;
+/
 
+SET SERVEROUTPUT ON;
+BEGIN
+   DBMS_OUTPUT.PUT_LINE('Factorial of 5 is ' || get_factorial(5));
+END;
+/
+
+```
 **Expected Output:**  
 Factorial of 5 is 120
+output:
+<img width="725" height="233" alt="640095436-8e043bc9-70d6-4322-8ae1-1feea6822a29" src="https://github.com/user-attachments/assets/b5b6d2ce-c3fa-4d85-ae40-a5a0f823c0f7" />
 
 ---
 
@@ -86,9 +123,28 @@ Factorial of 5 is 120
 - Accept an input parameter.
 - Use the `MOD` function to check if the number is divisible by 2.
 - Display whether it is Even or Odd using `DBMS_OUTPUT.PUT_LINE`.
+program:
+```
+CREATE OR REPLACE PROCEDURE check_even_odd (p_num IN NUMBER) IS
+BEGIN
+   IF MOD(p_num, 2) = 0 THEN
+      DBMS_OUTPUT.PUT_LINE(p_num || ' is Even');
+   ELSE
+      DBMS_OUTPUT.PUT_LINE(p_num || ' is Odd');
+   END IF;
+END;
+/
 
+SET SERVEROUTPUT ON;
+BEGIN
+   check_even_odd(7);
+   check_even_odd(12);
+END;
+/
+```
 **Expected Output:**  
 12 is Even
+<img width="697" height="230" alt="640095745-edbf4382-5b73-4ec6-9e13-b8a9c09ef218" src="https://github.com/user-attachments/assets/03415785-d53d-4a7a-8e78-75fa2e987cc8" />
 
 ---
 
@@ -100,9 +156,34 @@ Factorial of 5 is 120
 - Use a loop to reverse the digits of the number.
 - Return the reversed number.
 - Call the function and display the output.
+program:
+```
+CREATE OR REPLACE FUNCTION reverse_number (p_num IN NUMBER) 
+RETURN NUMBER IS
+   v_temp      NUMBER := p_num;
+   v_reversed  NUMBER := 0;
+   v_remainder NUMBER;
+BEGIN
+   WHILE v_temp > 0 LOOP
+      v_remainder := MOD(v_temp, 10);
+      v_reversed := (v_reversed * 10) + v_remainder;
+      v_temp := TRUNC(v_temp / 10);
+   END LOOP;
+   
+   RETURN v_reversed;
+END;
+/
 
+SET SERVEROUTPUT ON;
+BEGIN
+   DBMS_OUTPUT.PUT_LINE('Reverse of 12345 is ' || reverse_number(12345));
+END;
+/
+
+```
 **Expected Output:**  
 Reversed number of 1234 is 4321
+<img width="797" height="222" alt="640096009-ebb6e090-5672-4427-a8cf-59b2eabedc96" src="https://github.com/user-attachments/assets/3a3538a7-6f73-4812-8507-b1e3dc5faeb9" />
 
 ---
 
@@ -113,7 +194,24 @@ Reversed number of 1234 is 4321
 - Accept an input number.
 - Use a loop from 1 to 10 to multiply the input number.
 - Display the multiplication results using `DBMS_OUTPUT.PUT_LINE`.
+program:
+```
+CREATE OR REPLACE PROCEDURE print_table (p_num IN NUMBER) IS
+BEGIN
+   DBMS_OUTPUT.PUT_LINE('Multiplication table of ' || p_num || ':');
+   
+   FOR i IN 1..10 LOOP
+      DBMS_OUTPUT.PUT_LINE(p_num || ' x ' || i || ' = ' || (p_num * i));
+   END LOOP;
+END;
+/
 
+SET SERVEROUTPUT ON;
+BEGIN
+   print_table(5);
+END;
+/
+```
 **Expected Output:**  
 Multiplication table of 5:  
 5 x 1 = 5  
@@ -121,6 +219,8 @@ Multiplication table of 5:
 5 x 3 = 15  
 ...  
 5 x 10 = 50
+output:
+<img width="790" height="251" alt="640096459-b71de5ae-df36-4d29-b0ad-5099dfbb63f4" src="https://github.com/user-attachments/assets/33c92e4c-fcde-4b69-be37-d8d52f322aa0" />
 
 ## RESULT
 Thus, the PL/SQL programs using procedures and functions were written, compiled, and executed successfully.
